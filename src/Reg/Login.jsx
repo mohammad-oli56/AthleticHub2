@@ -1,0 +1,125 @@
+import { useContext } from "react";
+import { toast } from "react-toastify";
+import { AuthContext } from "../context/AuthContext";
+
+const Login = () => {
+
+    const {uselogin,google}=useContext(AuthContext)
+
+    const handelgoogle = () => {
+        google()
+            .then((result) => {
+                const user = result.user;
+                console.log(user);
+
+                toast.success('Sign in with Google successful!', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    theme: 'light',
+                });
+
+             
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
+
+    const handellogin = (e) => {
+        e.preventDefault();
+
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+
+        uselogin(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                toast.success('LogIn successfully', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    hideProgressBar: false,
+                    closeOnClick: false,
+                    pauseOnHover: true,
+                    draggable: true,
+                    progress: undefined,
+                    theme: 'colored',
+                });
+
+                console.log(user);
+               
+            })
+            .catch((error) => {
+                console.log(error.code, error.message);
+            });
+    };
+    return (
+        <div className="w-full max-w-md p-8 mx-auto bg-white rounded-xl shadow-md">
+            <h1 className="text-3xl font-bold text-center text-blue-600">Log In</h1>
+
+            <form onSubmit={handellogin} className="space-y-5 mt-6">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    required
+                />
+
+                <div className="relative">
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        required
+                    />
+                    <div className="mt-1 text-right">
+                        <a
+                            href="/forgot-password"
+                            className="text-sm text-blue-600 hover:underline"
+                        >
+                            Forgot password?
+                        </a>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    className="w-full py-3 font-semibold text-white transition duration-300 bg-blue-600 rounded-md hover:bg-blue-700"
+                >
+                    Log In
+                </button>
+            </form>
+
+            <div className="flex items-center my-6">
+                <div className="flex-1 h-px bg-gray-300" />
+                <p className="mx-4 text-sm text-gray-500">or log in with</p>
+                <div className="flex-1 h-px bg-gray-300" />
+            </div>
+
+            <div className="flex justify-center">
+                <button onClick={handelgoogle} className="flex items-center justify-center w-full py-3 space-x-2 border border-gray-300 rounded-md hover:bg-gray-100 transition">
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+                        alt="Google"
+                        className="w-5 h-5"
+                    />
+                    <span className="text-sm font-medium text-gray-700">Continue with Google</span>
+                </button>
+            </div>
+
+            <p className="mt-6 text-sm text-center text-gray-600">
+                Don't have an account?{" "}
+                <a
+                    href="/signup"
+                    className="font-semibold text-blue-600 hover:underline"
+                >
+                    Sign up
+                </a>
+            </p>
+        </div>
+    );
+};
+
+export default Login;

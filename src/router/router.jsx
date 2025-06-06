@@ -1,0 +1,56 @@
+import { createBrowserRouter } from "react-router";
+import Rootlayout from "../Rootlayout/Rootlayout";
+import Home from "../pages/Home";
+import Login from "../Reg/Login";
+import Signpu from "../Reg/Signpu";
+import CreateEvent from "../Component/CreatEven";
+import Update from "../Component/Update";
+import ManagEevent from "../Component/ManagEevent";
+import Allevent from "../Component/Allevent";
+import Myevent from "../Component/Myevent";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Rootlayout />,
+    children: [
+      {
+        path: '/',
+        index: true,
+        Component: Home,
+        loader:()=>fetch('http://localhost:8000/alleven')
+      },
+      {
+        path: '/login',
+        Component: Login
+      },
+      {
+        path: '/signup',
+        Component: Signpu
+      },
+      {
+        path:'/createven',
+        element:<CreateEvent></CreateEvent>
+      },
+      {
+        path:'/update',
+        element:<Update></Update>
+      },
+      {
+        path:'/manageevent',
+        element:<ManagEevent></ManagEevent>
+      },
+      {
+        path:'/allevent',
+        element:<Allevent></Allevent>,
+        loader:()=>fetch('http://localhost:8000/alleven')
+      },
+      {
+        path:'/myevent',
+        element:<Myevent></Myevent>
+      }
+    ]
+  },
+]);
+
+export default router;

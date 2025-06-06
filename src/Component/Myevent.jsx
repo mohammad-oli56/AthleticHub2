@@ -1,0 +1,42 @@
+import React, { useContext, useEffect, useState } from 'react';
+import { AuthContext } from '../context/AuthContext';
+import Myeventcard from './Myeventcard';
+
+const Myevent = () => {
+    const { userprofile } = useContext(AuthContext);
+    const [myevent, setMyevent] = useState([]);
+
+    useEffect(() => {
+        if (userprofile?.email) {
+            fetch(`http://localhost:8000/event-email?email=${userprofile.email}`)
+                .then(res => res.json())
+                .then(data => {
+                    setMyevent(data);
+                })
+                .catch(error => {
+                    console.error("Error fetching events:", error);
+                });
+        }
+    }, [userprofile?.email]);
+
+    const handleDelete = (deleteId) => {
+        setMyevent(prev => prev.filter(event => event._id !== deleteId));
+    };
+
+    return (
+        <div className="p-4 space-y-4">
+            <h2 className="text-2xl font-semibold text-blue-500">My Events ({myevent.length})</h2>
+            {myevent.length === 0 ? (
+                <p className="text-gray-500">No Event added yet.</p>
+            ) : (
+                <div className="grid grid-cols-1 gap-6">
+                    {myevent.map((even, index) => (
+                        <Myeventcard key={index} even={even} onDelete={handleDelete} />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Myevent;
