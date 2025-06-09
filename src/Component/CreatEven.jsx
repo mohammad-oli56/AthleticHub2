@@ -46,6 +46,7 @@ const CreatEven = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Name</label>
                     <input
+                     required
                         type="text"
                         name="eventName"
                         className="w-full border border-black rounded-md p-2 placeholder-black text-black"
@@ -58,6 +59,7 @@ const CreatEven = () => {
                     <label className="block text-sm font-medium mb-1 text-black">Event Type</label>
                     <select
                         name="eventType"
+                         required
                         className="w-full border border-black rounded-md p-2 text-black"
                     >
                         <option value="">--Select Type--</option>
@@ -73,12 +75,23 @@ const CreatEven = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Date</label>
                     <input
+                     required
                         type="date"
                         name="eventDate"
                         className="w-full border border-black rounded-md p-2 text-black"
                     />
                 </div>
-
+                {/* // location */}
+                  <div>
+                    <label className="block text-sm font-medium mb-1 text-black">Location</label>
+                    <input
+                    required
+                        type="text"
+                        name="location"
+                        className="w-full border border-black rounded-md p-2 placeholder-black text-black"
+                        placeholder="Enter event Location"
+                    />
+                </div>
 
 
                 <div className="flex justify-between gap-1">
@@ -86,6 +99,7 @@ const CreatEven = () => {
                     <div className="w-full">
                         <label className="block text-sm font-medium mb-1 text-black">Creator Email</label>
                         <input
+                         required
                             type="email"
                             name="creatorEmail"
                             defaultValue={userprofile?.email}
@@ -98,6 +112,7 @@ const CreatEven = () => {
                     <div className="w-full">
                         <label className="block text-sm font-medium mb-1 text-black">Creator Name</label>
                         <input
+                         required
                             type="text"
                             name="creatorName"
                             defaultValue={userprofile?.displayName}
@@ -111,6 +126,7 @@ const CreatEven = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Image URL</label>
                     <input
+                     required
                         type="url"
                         name="eventImageUrl"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
@@ -122,6 +138,7 @@ const CreatEven = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Description</label>
                     <textarea
+                     required
                         name="description"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
                         rows="4"

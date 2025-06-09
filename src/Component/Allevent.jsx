@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CgMenuGridR } from 'react-icons/cg';
 import { TfiMenuAlt } from 'react-icons/tfi';
 import HomeCard from './HomeCard';
@@ -6,57 +6,62 @@ import { useLoaderData } from 'react-router';
 import Tablecard from './Tablecard';
 
 const Allevent = () => {
-    const data = useLoaderData()
-    const [isGrid, setIsGrid] = useState(true); // true = Grid (CgMenuGridR), false = List (TfiMenuAlt)
+    const data = useLoaderData();
+
+   
+    const [isGrid, setIsGrid] = useState(() => {
+        const storedValue = localStorage.getItem('viewMode');
+        return storedValue ? JSON.parse(storedValue) : true;
+    });
+
+    
+    useEffect(() => {
+        localStorage.setItem('viewMode', JSON.stringify(isGrid));
+    }, [isGrid]);
 
     return (
-        <div className='bg-[#48C9B0] w-full-8xl mx-auto p-5'>
+        <div className='bg-white w-full mx-auto p-5'>
             <div className='flex justify-between text-black items-center'>
-                <h1>All Event</h1>
-                <button onClick={() => setIsGrid(prev => !prev)} className="text-2xl">
-                    {isGrid ? <CgMenuGridR /> : <TfiMenuAlt />}
+                <h1>
+                    All Events: <span className='font-bold'>{data.length}</span>
+                </h1>
+                <button
+                    onClick={() => setIsGrid(prev => !prev)}
+                    className="text-2xl hover:text-indigo-600 transition"
+                    title="Toggle View Mode"
+                >
+                    {isGrid ? <TfiMenuAlt /> : <CgMenuGridR />}
                 </button>
             </div>
+
             <hr className='border border-black border-dashed my-3' />
+
             <div className='text-black'>
                 {isGrid ? (
-                      <div className="overflow-x-auto">
-                        <table className="table">
+                    <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+                        {data.map(dat => (
+                            <HomeCard key={dat._id} dat={dat} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="overflow-x-auto">
+                        <table className="table text-sm">
                             <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Job</th>
-                                    <th>Favorite Color</th>
-                                    
+                                <tr className='text-black bg-gray-100'>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th className='text-center'>Details</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {
-                                    data.map((dat, index) => (
-                                        <Tablecard key={index} dat={dat} />
-                                    ))
-                                }
+                                {data.map((dat, index) => (
+                                    <Tablecard key={index} dat={dat} />
+                                ))}
                             </tbody>
                         </table>
                     </div>
-
-
-                   
-                ) : (
-
-
-                         <div className='grid grid-cols-1 gap-2.5 lg:grid-cols-3'>
-                        {
-                            data.map(dat => <HomeCard key={dat._id} dat={dat}></HomeCard>)
-                        }
-                    </div>
-
-
-                  
-
                 )}
             </div>
-
         </div>
     );
 };

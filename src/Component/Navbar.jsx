@@ -45,6 +45,7 @@ const Navbar = () => {
                                     <NavLink to="/createven" className="btn">Create Event</NavLink>
                                     <NavLink to="/allevent" className="btn">All Event</NavLink>
                                     <NavLink to='/myevent' className="btn" >My Event</NavLink>
+                                    <NavLink to='/bookings' className="btn" >My Bookings</NavLink>
                                 </>
                         }
                         {/* <NavLink to="/createven" className="btn">Create Even</NavLink>

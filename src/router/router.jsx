@@ -8,6 +8,8 @@ import Update from "../Component/Update";
 import ManagEevent from "../Component/ManagEevent";
 import Allevent from "../Component/Allevent";
 import Myevent from "../Component/Myevent";
+import Bookings from "../Component/Bookings";
+import Moredetails from "../Component/Moredetails";
 
 const router = createBrowserRouter([
   {
@@ -18,7 +20,7 @@ const router = createBrowserRouter([
         path: '/',
         index: true,
         Component: Home,
-        loader:()=>fetch('http://localhost:8000/alleven')
+        loader: () => fetch('http://localhost:8000/alleven')
       },
       {
         path: '/login',
@@ -29,25 +31,34 @@ const router = createBrowserRouter([
         Component: Signpu
       },
       {
-        path:'/createven',
-        element:<CreateEvent></CreateEvent>
+        path: '/createven',
+        element: <CreateEvent></CreateEvent>
       },
       {
-        path:'/update',
-        element:<Update></Update>
+        path: '/update',
+        element: <Update></Update>
       },
       {
-        path:'/manageevent',
-        element:<ManagEevent></ManagEevent>
+        path: '/manageevent',
+        element: <ManagEevent></ManagEevent>
       },
       {
-        path:'/allevent',
-        element:<Allevent></Allevent>,
-        loader:()=>fetch('http://localhost:8000/alleven')
+        path: '/allevent',
+        element: <Allevent></Allevent>,
+        loader: () => fetch('http://localhost:8000/alleven')
       },
       {
-        path:'/myevent',
-        element:<Myevent></Myevent>
+        path: '/myevent',
+        element: <Myevent></Myevent>
+      },
+      {
+        path: '/bookings',
+        element: <Bookings></Bookings>
+      },
+      {
+        path: '/details/:id',
+        loader: ({params}) => fetch(`http://localhost:8000/details/${params.id}`),
+        element: <Moredetails></Moredetails>
       }
     ]
   },
