@@ -20,7 +20,7 @@ const Allevent = () => {
     }, [isGrid]);
 
     return (
-        <div className='bg-white w-full mx-auto p-5'>
+        <div className='bg-amber-50 w-full mx-auto p-5'>
             <div className='flex justify-between text-black items-center'>
                 <h1>
                     All Events: <span className='font-bold'>{data.length}</span>

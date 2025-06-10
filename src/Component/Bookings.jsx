@@ -1,10 +1,20 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { MdDeleteForever } from 'react-icons/md';
+import Swal from 'sweetalert2';
 
 const Bookings = () => {
     const { userprofile } = useContext(AuthContext);
     const [book, setBook] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    // useEffect(() => {
+    //     const timeout = setTimeout(() => {
+    //         setLoading(false);
+    //     }, 700);
+
+    //     return () => clearTimeout(timeout);
+    // }, []);
 
     useEffect(() => {
         if (userprofile?.email) {
@@ -19,7 +29,42 @@ const Bookings = () => {
                     setLoading(false);
                 });
         }
-    }, [userprofile?.email]); // ✅ dependency so it only fetches when email is ready
+    }, [userprofile?.email]);
+
+    const handleBookingDelete = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Instantly remove the item from the UI
+                setBook(prev => prev.filter(item => item._id !== id));
+
+                fetch(`http://localhost:8000/booking-delete/${id}`, {
+                    method: 'DELETE'
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            Swal.fire("Error", "Could not delete the booking from the server.", "error");
+                        } else {
+                            Swal.fire("Deleted!", "Your booking has been deleted.", "success");
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Error deleting booking:", err);
+                        Swal.fire("Error", "Could not delete the booking from the server.", "error");
+                    });
+            }
+        });
+    };
+
+
 
     if (loading) return <p className="text-center">Loading bookings...</p>;
 
@@ -29,20 +74,24 @@ const Bookings = () => {
             {book.length === 0 ? (
                 <p>No bookings found.</p>
             ) : (
-                <ul className="space-y-3 ">
-                    {book.map((item, idx) => (
-                       <div className='flex justify-between border p-4 rounded bg-gray-100 text-black'>
-                        <div>
-                             <li key={idx} className="flex gap-50 ">
-                            <p><strong>Event:</strong> {item.eventName}</p>
-                            <p><strong>Date:</strong> {item.eventDate}</p>
-                            <p><strong>Location:</strong> {item.location}</p>
+                <ul className="space-y-3">
+                    {book.map((item) => (
+                        <li key={item._id} className='flex justify-between border p-4 rounded bg-gray-100 text-black'>
+                            <div>
+                                <p><strong>Event:</strong> {item.eventName}</p>
+                                <p><strong>Date:</strong> {item.eventDate}</p>
+                                <p><strong>Location:</strong> {item.location}</p>
+                            </div>
+                            <div>
+                                <button
+                                    onClick={() => handleBookingDelete(item._id)}
+                                    className="text-red-600 hover:text-red-800"
+                                    aria-label="Delete Booking"
+                                >
+                                    <MdDeleteForever size={25} />
+                                </button>
+                            </div>
                         </li>
-                        </div>
-                        <div>
-                            <button>x</button>
-                        </div>
-                       </div>
                     ))}
                 </ul>
             )}
