@@ -10,6 +10,7 @@ import Allevent from "../Component/Allevent";
 import Myevent from "../Component/Myevent";
 import Bookings from "../Component/Bookings";
 import Moredetails from "../Component/Moredetails";
+import Private from "../Private/Private";
 
 const router = createBrowserRouter([
   {
@@ -44,7 +45,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/allevent',
-        element: <Allevent></Allevent>,
+        element: <Private> <Allevent></Allevent></Private>,
         loader: () => fetch('http://localhost:8000/alleven')
       },
       {
@@ -57,7 +58,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/details/:id',
-        loader: ({params}) => fetch(`http://localhost:8000/details/${params.id}`),
+        loader: ({ params }) => fetch(`http://localhost:8000/details/${params.id}`),
         element: <Moredetails></Moredetails>
       }
     ]

@@ -1,10 +1,16 @@
 import { useContext } from "react";
 import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
+import { useLocation, useNavigate } from "react-router";
 
 const Login = () => {
 
-    const {uselogin,google}=useContext(AuthContext)
+    const { uselogin, google } = useContext(AuthContext)
+    const navigate =useNavigate()
+
+    const location = useLocation();
+    const from = location?.state?.from || '/';
+    // console.log(location)
 
     const handelgoogle = () => {
         google()
@@ -17,8 +23,8 @@ const Login = () => {
                     autoClose: 5000,
                     theme: 'light',
                 });
+                navigate(from)
 
-             
             })
             .catch((error) => {
                 console.log(error);
@@ -47,7 +53,7 @@ const Login = () => {
                 });
 
                 console.log(user);
-               
+
             })
             .catch((error) => {
                 console.log(error.code, error.message);
