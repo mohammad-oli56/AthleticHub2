@@ -3,9 +3,18 @@ import { Navigate, useLocation } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 
 const Private = ({ children }) => {
-    const { userprofile } = useContext(AuthContext)
+    const { userprofile, loding } = useContext(AuthContext)
     const location = useLocation()
-    console.log(location.pathname, userprofile)
+    // console.log(location.pathname, userprofile)
+
+    if (loding) {
+        return <div className="flex flex-col items-center justify-center min-h-screen space-y-2">
+            {/* <span className="loading loading-infinity loading-xl text-primary"></span> */}
+            <h1 className="text-lg font-semibold  text-primary">
+                Loading <span className="loading loading-dots loading-md text-primary"></span>
+            </h1>
+        </div>
+    }
 
     if (!userprofile?.email) {
         return <Navigate to="/login" state={{ from: location.pathname }} />

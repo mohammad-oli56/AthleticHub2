@@ -11,11 +11,13 @@ import Myevent from "../Component/Myevent";
 import Bookings from "../Component/Bookings";
 import Moredetails from "../Component/Moredetails";
 import Private from "../Private/Private";
+import Error from "../pages/Error";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Rootlayout />,
+    errorElement:<Error></Error>,
     children: [
       {
         path: '/',
@@ -59,7 +61,7 @@ const router = createBrowserRouter([
       {
         path: '/details/:id',
         loader: ({ params }) => fetch(`http://localhost:8000/details/${params.id}`),
-        element: <Moredetails></Moredetails>
+        element:  <Private><Moredetails></Moredetails></Private>
       }
     ]
   },
