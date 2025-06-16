@@ -37,15 +37,15 @@ const Navbar = () => {
 
                 <div className="navbar-center hidden lg:flex">
 
-                    <ul className="menu menu-horizontal px-1">
-                        <NavLink to="/" className="btn">Home</NavLink>
+                    <ul className="menu menu-horizontal flex gap-3.5 px-1">
+                        <NavLink to="/" className="">Home</NavLink>
                         {
                               userprofile?.email && <>
 
-                                    <NavLink to="/createven" className="btn">Create Event</NavLink>
-                                    <NavLink to="/allevent" className="btn">All Event</NavLink>
-                                    <NavLink to='/myevent' className="btn" >My Event</NavLink>
-                                    <NavLink to='/bookings' className="btn" >My Bookings</NavLink>
+                                    <NavLink to="/createven" className="">Create Event</NavLink>
+                                    <NavLink to="/allevent" className="">All Event</NavLink>
+                                    <NavLink to='/myevent' className="" >My Event</NavLink>
+                                    <NavLink to='/bookings' className="" >My Bookings</NavLink>
                                 </>
                         }
                         {/* <NavLink to="/createven" className="btn">Create Even</NavLink>

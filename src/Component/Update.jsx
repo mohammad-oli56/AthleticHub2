@@ -1,16 +1,39 @@
 import React from 'react';
+import { useLoaderData } from 'react-router';
 
 const Update = () => {
+    const updata = useLoaderData()
+    const {creatorEmail,creatorName,description,eventDate,eventImageUrl,eventName,eventType,location,_id}= updata
+
+    const handelupdate = e =>{
+        e.preventDefault();
+        const from = e.target
+        const formData = new FormData(from)
+        //   const formData = new FormData(form);
+        const updateform = Object.fromEntries(formData.entries());
+
+        fetch(`http://localhost:8000/update/${_id}`,{
+            method:'PUT',
+            headers:{
+                'content-type':'application/json'
+            },
+            body: JSON.stringify(updateform)
+        }).then(res=>res.json())
+        .then(data=>{
+            console.log(data)
+        })
+    }
     return (
         <div className="max-w-7xl mx-auto p-6 bg-white shadow-md rounded-md border border-black">
             <h2 className="text-2xl font-semibold text-center text-blue-600 mb-6">Update</h2>
 
-            <form  className="space-y-5 text-black">
+            <form  onSubmit={handelupdate} className="space-y-5 text-black">
 
                 {/* Event Name */}
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Name</label>
                     <input
+                        defaultValue={eventName}
                         type="text"
                         name="eventName"
                         className="w-full border border-black rounded-md p-2 placeholder-black text-black"
@@ -22,6 +45,7 @@ const Update = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Type</label>
                     <select
+                    defaultValue={eventType}
                         name="eventType"
                         className="w-full border border-black rounded-md p-2 text-black"
                     >
@@ -38,9 +62,23 @@ const Update = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Event Date</label>
                     <input
+                    defaultValue={eventDate}
                         type="date"
                         name="eventDate"
                         className="w-full border border-black rounded-md p-2 text-black"
+                    />
+                </div>
+
+                  {/* // location */}
+                  <div>
+                    <label className="block text-sm font-medium mb-1 text-black">Location</label>
+                    <input
+                    defaultValue={location}
+                    required
+                        type="text"
+                        name="location"
+                        className="w-full border border-black rounded-md p-2 placeholder-black text-black"
+                        placeholder="Enter event Location"
                     />
                 </div>
 
@@ -51,6 +89,7 @@ const Update = () => {
                 <div className="w-full">
                     <label className="block text-sm font-medium mb-1 text-black">Creator Email</label>
                     <input
+                    defaultValue={creatorEmail}
                         type="email"
                         name="creatorEmail"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
@@ -62,6 +101,7 @@ const Update = () => {
                 <div className="w-full">
                     <label className="block text-sm font-medium mb-1 text-black">Creator Name</label>
                     <input
+                    defaultValue={creatorName}
                         type="text"
                         name="creatorName"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
@@ -72,8 +112,10 @@ const Update = () => {
 
                 {/* Image URL */}
                 <div>
+
                     <label className="block text-sm font-medium mb-1 text-black">Event Image URL</label>
                     <input
+                    defaultValue={eventImageUrl}
                         type="url"
                         name="eventImageUrl"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
@@ -85,6 +127,7 @@ const Update = () => {
                 <div>
                     <label className="block text-sm font-medium mb-1 text-black">Description</label>
                     <textarea
+                    defaultValue={description}
                         name="description"
                         className="w-full border border-black rounded-md p-2 text-black placeholder-black"
                         rows="4"

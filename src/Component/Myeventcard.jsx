@@ -19,19 +19,19 @@ const Myeventcard = ({ even, onDelete }) => {
                 fetch(`http://localhost:8000/event-delete/${_id}`, {
                     method: 'DELETE'
                 })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.deletedCount) {
-                        Swal.fire("Deleted!", "Your event has been deleted.", "success");
-                        onDelete(_id); // Call parent function to remove it from the list
-                    } else {
-                        Swal.fire("Error", "Event not found or could not be deleted.", "error");
-                    }
-                })
-                .catch(err => {
-                    console.error(err);
-                    Swal.fire("Error", "Server error while deleting.", "error");
-                });
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            Swal.fire("Deleted!", "Your event has been deleted.", "success");
+                            onDelete(_id); // Call parent function to remove it from the list
+                        } else {
+                            Swal.fire("Error", "Event not found or could not be deleted.", "error");
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        Swal.fire("Error", "Server error while deleting.", "error");
+                    });
             }
         });
     };
@@ -51,7 +51,7 @@ const Myeventcard = ({ even, onDelete }) => {
                     <p className="text-sm mt-2 italic text-blue-600">Description: {description}</p>
                 </div>
                 <div className="mt-4 flex flex-col items-center gap-1.5">
-                    <Link to={`/update`}>
+                    <Link to={`/update/${_id}`}>
                         <button className="btn btn-success w-20">Edit</button>
                     </Link>
                     <button onClick={handledelete} className="btn btn-error w-20 text-white">Delete</button>

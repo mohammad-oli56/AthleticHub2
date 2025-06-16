@@ -38,7 +38,8 @@ const router = createBrowserRouter([
         element: <CreateEvent></CreateEvent>
       },
       {
-        path: '/update',
+        path: '/update/:id',
+         loader: ({ params }) => fetch(`http://localhost:8000/update/${params.id}`),
         element: <Update></Update>
       },
       {
