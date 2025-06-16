@@ -45,7 +45,7 @@ const Allevent = () => {
     }, [searchtext, data]);
 
     return (
-        <div className='bg-amber-50 w-full mx-auto p-4 md:p-6'>
+        <div className='bg-gray-100 w-full mx-auto p-4 md:p-6'>
             <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-black'>
                 <h1 className="text-lg md:text-xl font-semibold text-center md:text-left">
                     All Events: <span className='font-bold'>{filteredData.length}</span>

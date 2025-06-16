@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { MdDeleteForever } from 'react-icons/md';
 import Swal from 'sweetalert2';
+import { TiDeleteOutline } from 'react-icons/ti';
 
 const Bookings = () => {
     const { userprofile } = useContext(AuthContext);
@@ -85,11 +86,14 @@ const Bookings = () => {
                             <div>
                                 <button
                                     onClick={() => handleBookingDelete(item._id)}
-                                    className="text-red-600 hover:text-red-800"
+                                    className="text-red-600 hover:text-red-800 tooltip"
+                                    data-tip="Delete this item"
                                     aria-label="Delete Booking"
                                 >
-                                    <MdDeleteForever size={25} />
+                                    {/* <MdDeleteForever  /> */}
+                                    <TiDeleteOutline size={25}/>
                                 </button>
+
                             </div>
                         </li>
                     ))}

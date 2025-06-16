@@ -35,7 +35,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/createven',
-        element: <CreateEvent></CreateEvent>
+        element: <Private><CreateEvent></CreateEvent></Private>
       },
       {
         path: '/update/:id',

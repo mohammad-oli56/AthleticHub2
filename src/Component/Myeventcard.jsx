@@ -1,5 +1,8 @@
 import React from 'react';
+import { MdDeleteForever, MdEditSquare } from 'react-icons/md';
+import { RiDeleteBin6Line } from 'react-icons/ri';
 import { Link } from 'react-router';  // ✅ Use 'react-router-dom' not 'react-router'
+import { Tooltip } from 'react-tooltip';
 import Swal from 'sweetalert2';
 
 const Myeventcard = ({ even, onDelete }) => {
@@ -45,16 +48,21 @@ const Myeventcard = ({ even, onDelete }) => {
                     className="object-cover w-full h-full"
                 />
             </figure>
-            <div className='flex justify-between lg:w-2/3'>
-                <div className="ml-5 p-2 text-blue-600 ">
+            <div className='ml-5'>
+                <div className=" p-2 text-blue-600 ">
                     <h2 className="card-title text-2xl font-bold">EventName: {eventName}</h2>
                     <p className="text-sm mt-2 italic text-blue-600">Description: {description}</p>
                 </div>
-                <div className="mt-4 flex flex-col items-center gap-1.5">
+                <div className="mt-4 flex  items-center gap-1.5">
                     <Link to={`/update/${_id}`}>
-                        <button className="btn btn-success w-20">Edit</button>
+                        <button className="btn btn-success  tooltip" data-tip="Edit this item">
+                            <MdEditSquare /> 
+                        </button>
                     </Link>
-                    <button onClick={handledelete} className="btn btn-error w-20 text-white">Delete</button>
+
+
+
+                    <button onClick={handledelete} className="btn btn-error  text-white tooltip" data-tip="Delete this item"> <RiDeleteBin6Line /></button>
                 </div>
             </div>
         </div>
