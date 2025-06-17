@@ -23,7 +23,7 @@ const Bookings = () => {
 
     useEffect(() => {
         if (userprofile?.email) {
-            fetch(`http://localhost:8000/booking-found-by-email?email=${userprofile.email}`)
+            fetch(`https://assingment-11.vercel.app/booking-found-by-email?email=${userprofile.email}`)
                 .then(res => res.json())
                 .then(data => {
                     setBook(data);
@@ -52,7 +52,7 @@ const Bookings = () => {
                 // Instantly remove the item from the UI
                 setBook(prev => prev.filter(item => item._id !== id));
 
-                fetch(`http://localhost:8000/booking-delete/${id}`, {
+                fetch(`https://assingment-11.vercel.app/booking-delete/${id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

@@ -18,7 +18,7 @@ const CreatEven = () => {
 
         evendata.email = userprofile.email
 
-        axios.post('http://localhost:8000/addeven', evendata)
+        axios.post('https://assingment-11.vercel.app/addeven', evendata)
             .then(function (response) {
                 console.log("Event added:", response.data.insertedId);
                 if (response.data.insertedId) {

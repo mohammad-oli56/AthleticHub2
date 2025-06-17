@@ -24,7 +24,7 @@ const Moredetails = () => {
     };
 
     try {
-        const res = await fetch('http://localhost:8000/book-event', {
+        const res = await fetch('https://assingment-11.vercel.app/book-event', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

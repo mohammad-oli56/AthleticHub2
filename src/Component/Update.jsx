@@ -13,7 +13,7 @@ const Update = () => {
         //   const formData = new FormData(form);
         const updateform = Object.fromEntries(formData.entries());
 
-        fetch(`http://localhost:8000/update/${_id}`, {
+        fetch(`https://assingment-11.vercel.app/update/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

@@ -23,7 +23,7 @@ const router = createBrowserRouter([
         path: '/',
         index: true,
         Component: Home,
-        loader: () => fetch('http://localhost:8000/alleven')
+        loader: () => fetch('https://assingment-11.vercel.app/alleven')
       },
       {
         path: '/login',
@@ -39,7 +39,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/update/:id',
-         loader: ({ params }) => fetch(`http://localhost:8000/update/${params.id}`),
+         loader: ({ params }) => fetch(`https://assingment-11.vercel.app/update/${params.id}`),
         element: <Update></Update>
       },
       {
@@ -49,7 +49,7 @@ const router = createBrowserRouter([
       {
         path: '/allevent',
         element: <Private> <Allevent></Allevent></Private>,
-        loader: () => fetch('http://localhost:8000/alleven')
+        loader: () => fetch('https://assingment-11.vercel.app/alleven')
       },
       {
         path: '/myevent',
@@ -61,7 +61,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/details/:id',
-        loader: ({ params }) => fetch(`http://localhost:8000/details/${params.id}`),
+        loader: ({ params }) => fetch(`https://assingment-11.vercel.app/details/${params.id}`),
         element:  <Private><Moredetails></Moredetails></Private>
       }
     ]

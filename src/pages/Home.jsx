@@ -115,3 +115,14 @@ const Home = () => {
 };
 
 export default Home;
+
+
+
+
+
+    // apiKey: "AIzaSyDx0rRJP2GFvSMgymLaOeoE3I64_z-P3mE",
+    // authDomain: "assingment-11-491c4.firebaseapp.com",
+    // projectId: "assingment-11-491c4",
+    // storageBucket: "assingment-11-491c4.firebasestorage.app",
+    // messagingSenderId: "732045494107",
+    // appId: "1:732045494107:web:26ff063b17de357ecdbc7e"

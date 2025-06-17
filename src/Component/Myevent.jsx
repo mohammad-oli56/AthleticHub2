@@ -13,7 +13,7 @@ const Myevent = () => {
 
     useEffect(() => {
         if (userprofile?.email) {
-            fetch(`http://localhost:8000/event-email?email=${userprofile.email}`)
+            fetch(`https://assingment-11.vercel.app/event-email?email=${userprofile.email}`)
                 .then(res => res.json())
                 .then(data => {
                     setMyevent(data);
