@@ -5,36 +5,39 @@ import { useNavigate } from "react-router";
 
 const Signup = () => {
     const { signup, google } = useContext(AuthContext); // Assuming this is a function to handle signups
-    const navigate =useNavigate()
+    const navigate = useNavigate()
     const handleSignup = async (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
-        const { email, password, } = Object.fromEntries(formData.entries());
+        const { email, password } = Object.fromEntries(formData.entries());
+
+        // Password validation using regex
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+        if (!passwordRegex.test(password)) {
+            toast.error("Password must contain at least 6 characters, including uppercase, lowercase, and a number.", {
+                position: "top-right",
+                autoClose: 5000,
+                theme: "light",
+            });
+            return;
+        }
 
         signup(email, password)
-            .then((result) => {
-                // Signed up 
-                console.log(result)
+            .then(() => {
                 toast.success('Signed up successfully', {
                     position: "top-right",
                     autoClose: 5000,
-                    hideProgressBar: false,
-                    closeOnClick: false,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
                     theme: "light",
-                    // transition: Bounce,
                 });
-                // ...
-                navigate('/')
+                navigate('/');
             })
             .catch((error) => {
-                console.log(error)
-                // ..
+                console.log(error);
+                toast.error(error.message || "Signup failed");
             });
     };
+
 
 
     const handelgoogle = () => {
@@ -49,7 +52,7 @@ const Signup = () => {
                     theme: 'light',
                 });
 
-              navigate('/')
+                navigate('/')
             })
             .catch((error) => {
                 console.log(error);
@@ -86,7 +89,7 @@ const Signup = () => {
                         required
                     />
                     <div className="mt-1 text-right">
-                       
+
                     </div>
                 </div>
 

@@ -33,34 +33,56 @@ const Login = () => {
     };
 
     // ✅ Email/Password Login
-    const handellogin = (e) => {
-        e.preventDefault();
+   const handellogin = (e) => {
+    e.preventDefault();
 
-        const email = e.target.email.value;
-        const password = e.target.password.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
 
-        uselogin(email, password)
-            .then((userCredential) => {
-                const user = userCredential.user;
-                console.log(user);
+    uselogin(email, password)
+        .then((userCredential) => {
+            const user = userCredential.user;
+            console.log(user);
 
-                toast.success('LogIn successfully', {
+            toast.success('LogIn successfully', {
+                position: 'top-right',
+                autoClose: 5000,
+                theme: 'colored',
+            });
+
+            navigate(from);
+        })
+        .catch((error) => {
+            console.log(error.code, error.message);
+
+            if (error.code === 'auth/wrong-password') {
+                toast.error('Wrong password. Please try again.', {
                     position: 'top-right',
                     autoClose: 5000,
                     theme: 'colored',
                 });
-
-                navigate(from);
-            })
-            .catch((error) => {
-                console.log(error.code, error.message);
+            } else if (error.code === 'auth/user-not-found') {
+                toast.error('User not found. Please sign up first.', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    theme: 'colored',
+                });
+            } else if (error.code === 'auth/invalid-email') {
+                toast.error('Invalid email format.', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    theme: 'colored',
+                });
+            } else {
                 toast.error('Login failed. Check credentials.', {
                     position: 'top-right',
                     autoClose: 5000,
                     theme: 'colored',
                 });
-            });
-    };
+            }
+        });
+};
+
 
     // ✅ Forgot Password
     const handleForgotPassword = () => {
