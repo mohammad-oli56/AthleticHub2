@@ -3,9 +3,10 @@ import { AuthContext } from '../context/AuthContext';
 import { MdDeleteForever } from 'react-icons/md';
 import Swal from 'sweetalert2';
 import { TiDeleteOutline } from 'react-icons/ti';
+import { Helmet } from 'react-helmet';
 
 const Bookings = () => {
-    const { userprofile } = useContext(AuthContext);
+    const { userprofile, } = useContext(AuthContext);
     const [book, setBook] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -70,6 +71,10 @@ const Bookings = () => {
     if (loading) return <p className="text-center">Loading bookings...</p>;
 
     return (
+        <>
+        <Helmet>
+            <title>AthleticHub-Bookings</title>
+        </Helmet>
         <div className="p-4">
             <h2 className="text-2xl font-semibold mb-4">Your Bookings: {book.length}</h2>
             {book.length === 0 ? (
@@ -100,6 +105,7 @@ const Bookings = () => {
                 </ul>
             )}
         </div>
+        </>
     );
 };
 

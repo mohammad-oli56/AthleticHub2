@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { Helmet } from "react-helmet";
 
 
 const CreatEven = () => {
@@ -38,6 +39,12 @@ const CreatEven = () => {
     };
 
     return (
+       <>
+        <Helmet>
+            <title>AthleticHub-Creat-Event</title>
+             
+        </Helmet>
+       
         <div className="max-w-7xl mx-auto p-6 bg-white shadow-md rounded-md border border-black">
             <h2 className="text-2xl font-semibold text-center text-blue-600 mb-6">Create Event</h2>
 
@@ -156,6 +163,7 @@ const CreatEven = () => {
                 </button>
             </form>
         </div>
+       </>
     );
 };
 

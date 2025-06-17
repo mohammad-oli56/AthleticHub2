@@ -4,6 +4,7 @@ import { TfiMenuAlt } from 'react-icons/tfi';
 import HomeCard from './HomeCard';
 import { useLoaderData } from 'react-router';
 import Tablecard from './Tablecard';
+import { Helmet } from 'react-helmet';
 
 const Allevent = () => {
     const data = useLoaderData();
@@ -44,7 +45,14 @@ const Allevent = () => {
         }
     }, [searchtext, data]);
 
+    
+
     return (
+       <>
+       <Helmet>
+        <title>AthleticHub-All-Event</title>
+       </Helmet>
+       
         <div className='bg-gray-100 w-full mx-auto p-4 md:p-6'>
             <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-black'>
                 <h1 className="text-lg md:text-xl font-semibold text-center md:text-left">
@@ -142,6 +150,7 @@ const Allevent = () => {
                 </div>
             )}
         </div>
+       </>
     );
 };
 

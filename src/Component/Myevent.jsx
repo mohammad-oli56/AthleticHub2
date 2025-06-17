@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import Myeventcard from './Myeventcard';
+import { Helmet } from 'react-helmet';
 
 const Myevent = () => {
     const { userprofile } = useContext(AuthContext);
@@ -24,6 +25,10 @@ const Myevent = () => {
     };
 
     return (
+        <>
+        <Helmet>
+            <title>AthleticHub-My-Event</title>
+        </Helmet>
         <div className="p-4 space-y-4">
             <h2 className="text-2xl font-semibold text-blue-500">My Events ({myevent.length})</h2>
             {myevent.length === 0 ? (
@@ -36,6 +41,7 @@ const Myevent = () => {
                 </div>
             )}
         </div>
+        </>
     );
 };
 
