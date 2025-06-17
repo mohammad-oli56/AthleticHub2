@@ -1,17 +1,17 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
 import { useLocation, useNavigate } from "react-router";
 
 const Login = () => {
+    const { uselogin, google, handelForgetpass } = useContext(AuthContext);
+    const [emailInput, setEmailInput] = useState("");
 
-    const { uselogin, google } = useContext(AuthContext)
-    const navigate =useNavigate()
-
+    const navigate = useNavigate();
     const location = useLocation();
     const from = location?.state?.from || '/';
-    // console.log(location)
 
+    // ✅ Google Login
     const handelgoogle = () => {
         google()
             .then((result) => {
@@ -23,14 +23,16 @@ const Login = () => {
                     autoClose: 5000,
                     theme: 'light',
                 });
-                navigate(from)
 
+                navigate(from);
             })
             .catch((error) => {
                 console.log(error);
+                toast.error('Google sign-in failed.');
             });
-    }
+    };
 
+    // ✅ Email/Password Login
     const handellogin = (e) => {
         e.preventDefault();
 
@@ -40,25 +42,55 @@ const Login = () => {
         uselogin(email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
+                console.log(user);
 
                 toast.success('LogIn successfully', {
                     position: 'top-right',
                     autoClose: 5000,
-                    hideProgressBar: false,
-                    closeOnClick: false,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
                     theme: 'colored',
                 });
 
-                console.log(user);
-
+                navigate(from);
             })
             .catch((error) => {
                 console.log(error.code, error.message);
+                toast.error('Login failed. Check credentials.', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    theme: 'colored',
+                });
             });
     };
+
+    // ✅ Forgot Password
+    const handleForgotPassword = () => {
+        if (!emailInput) {
+            toast.error('Please enter your email first.', {
+                position: 'top-right',
+                autoClose: 4000,
+                theme: 'colored',
+            });
+            return;
+        }
+
+        handelForgetpass(emailInput)
+            .then(() => {
+                toast.success('Password reset email sent!', {
+                    position: 'top-right',
+                    autoClose: 4000,
+                    theme: 'colored',
+                });
+            })
+            .catch((error) => {
+                console.error("Reset error:", error);
+                toast.error('Failed to send reset email.', {
+                    position: 'top-right',
+                    autoClose: 4000,
+                    theme: 'colored',
+                });
+            });
+    };
+
     return (
         <div className="w-full max-w-md p-8 mx-auto bg-white rounded-xl shadow-md">
             <h1 className="text-3xl font-bold text-center text-blue-600">Log In</h1>
@@ -68,6 +100,8 @@ const Login = () => {
                     type="email"
                     name="email"
                     placeholder="Your Email"
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
                     required
                 />
@@ -81,12 +115,13 @@ const Login = () => {
                         required
                     />
                     <div className="mt-1 text-right">
-                        <a
-                            href="/forgot-password"
+                        <button
+                            type="button"
+                            onClick={handleForgotPassword}
                             className="text-sm text-blue-600 hover:underline"
                         >
                             Forgot password?
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -105,7 +140,10 @@ const Login = () => {
             </div>
 
             <div className="flex justify-center">
-                <button onClick={handelgoogle} className="flex items-center justify-center w-full py-3 space-x-2 border border-gray-300 rounded-md hover:bg-gray-100 transition">
+                <button
+                    onClick={handelgoogle}
+                    className="flex items-center justify-center w-full py-3 space-x-2 border border-gray-300 rounded-md hover:bg-gray-100 transition"
+                >
                     <img
                         src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
                         alt="Google"
@@ -117,10 +155,7 @@ const Login = () => {
 
             <p className="mt-6 text-sm text-center text-gray-600">
                 Don't have an account?{" "}
-                <a
-                    href="/signup"
-                    className="font-semibold text-blue-600 hover:underline"
-                >
+                <a href="/signup" className="font-semibold text-blue-600 hover:underline">
                     Sign up
                 </a>
             </p>

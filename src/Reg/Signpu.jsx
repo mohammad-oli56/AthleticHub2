@@ -1,10 +1,11 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 const Signup = () => {
     const { signup, google } = useContext(AuthContext); // Assuming this is a function to handle signups
-
+    const navigate =useNavigate()
     const handleSignup = async (e) => {
         e.preventDefault();
         const form = e.target;
@@ -15,7 +16,7 @@ const Signup = () => {
             .then((result) => {
                 // Signed up 
                 console.log(result)
-                toast.success('🦄 Wow so easy!', {
+                toast.success('Signed up successfully', {
                     position: "top-right",
                     autoClose: 5000,
                     hideProgressBar: false,
@@ -27,6 +28,7 @@ const Signup = () => {
                     // transition: Bounce,
                 });
                 // ...
+                navigate('/')
             })
             .catch((error) => {
                 console.log(error)
@@ -47,7 +49,7 @@ const Signup = () => {
                     theme: 'light',
                 });
 
-             
+              navigate('/')
             })
             .catch((error) => {
                 console.log(error);
@@ -84,12 +86,7 @@ const Signup = () => {
                         required
                     />
                     <div className="mt-1 text-right">
-                        <a
-                            href="/forgot-password"
-                            className="text-sm text-blue-600 hover:underline"
-                        >
-                            Forgot password?
-                        </a>
+                       
                     </div>
                 </div>
 

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
 import { auth } from '../Firebase/Firebase.init';
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+// import { toast } from 'react-toastify';
 const provider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
@@ -14,11 +15,17 @@ const AuthProvider = ({ children }) => {
 
     const handelLogout = () => {
         signOut(auth).then(() => {
-           
+
         }).catch((error) => {
             console.log(error)
         });
     }
+
+    const handelForgetpass = (email) => {
+       return sendPasswordResetEmail(auth, email)
+            // .then(() => toast.success("Reset password email sent!"))
+            // .catch(() => toast.error("Failed to send reset email."));
+    };
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (userprofile) => {
@@ -35,7 +42,8 @@ const AuthProvider = ({ children }) => {
         loding,
         handelLogout,
         google,
-        uselogin
+        uselogin,
+        handelForgetpass
     };
 
     return (

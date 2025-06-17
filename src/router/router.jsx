@@ -57,7 +57,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/bookings',
-        element: <Bookings></Bookings>
+        element:<Private> <Bookings></Bookings></Private>
       },
       {
         path: '/details/:id',
