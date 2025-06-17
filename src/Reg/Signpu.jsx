@@ -1,18 +1,20 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router";
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 
 const Signup = () => {
-    const { signup, google } = useContext(AuthContext); // Assuming this is a function to handle signups
-    const navigate = useNavigate()
+    const { signup, google } = useContext(AuthContext);
+    const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
+
     const handleSignup = async (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const { email, password } = Object.fromEntries(formData.entries());
 
-        // Password validation using regex
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
         if (!passwordRegex.test(password)) {
             toast.error("Password must contain at least 6 characters, including uppercase, lowercase, and a number.", {
@@ -38,8 +40,6 @@ const Signup = () => {
             });
     };
 
-
-
     const handelgoogle = () => {
         google()
             .then((result) => {
@@ -52,12 +52,13 @@ const Signup = () => {
                     theme: 'light',
                 });
 
-                navigate('/')
+                navigate('/');
             })
             .catch((error) => {
                 console.log(error);
+                toast.error("Google sign-in failed");
             });
-    }
+    };
 
     return (
         <div className="w-full max-w-md p-8 mx-auto bg-white rounded-xl shadow-md">
@@ -82,15 +83,20 @@ const Signup = () => {
 
                 <div className="relative">
                     <input
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         name="password"
                         placeholder="Password"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
                         required
                     />
-                    <div className="mt-1 text-right">
-
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute inset-y-0 right-3 flex items-center text-xl text-gray-500"
+                        tabIndex={-1}
+                    >
+                        {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                    </button>
                 </div>
 
                 <input
@@ -115,7 +121,10 @@ const Signup = () => {
             </div>
 
             <div className="flex justify-center">
-                <button onClick={handelgoogle} className="flex items-center justify-center w-full py-3 space-x-2 border border-gray-300 rounded-md hover:bg-gray-100 transition">
+                <button
+                    onClick={handelgoogle}
+                    className="flex items-center justify-center w-full py-3 space-x-2 border border-gray-300 rounded-md hover:bg-gray-100 transition"
+                >
                     <img
                         src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
                         alt="Google"
@@ -127,11 +136,11 @@ const Signup = () => {
 
             <p className="mt-6 text-sm text-center text-gray-600">
                 Already have an account?{" "}
-               <Link to='/login'>
-                <a className="font-semibold text-blue-600 hover:underline" >
-                    Log in
-                </a>
-               </Link>
+                <Link to='/login'>
+                    <span className="font-semibold text-blue-600 hover:underline">
+                        Log in
+                    </span>
+                </Link>
             </p>
         </div>
     );

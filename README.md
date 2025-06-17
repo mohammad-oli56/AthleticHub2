@@ -4,7 +4,7 @@ A full-stack web application that connects athletes and sports enthusiasts with 
 
 ## 🔗 Live Site
 
-[Visit the Live Website](https://your-live-site-link.com)
+[Visit the Live Website](https://mellow-dragon-cd5b39.netlify.app/)
 
 ---
 
@@ -134,8 +134,8 @@ A full-stack web application that connects athletes and sports enthusiasts with 
 ## 🧑‍💻 Developer
 
 **Name**: Mohammad Oli
-**Email**: [your.email@example.com](olimohammad286@gmail.com)
-**GitHub**: [@yourgithub](https://github.com/mohammad-oli56)
+**Email**: [olimohammad286@gmail.com](olimohammad286@gmail.com)
+**GitHub**: [@https://github.com/mohammad-oli56](https://github.com/mohammad-oli56)
 
 ---
 

@@ -53,7 +53,8 @@ const Moredetails = () => {
                 draggable: true,
                 theme: "colored",
             });
-            form.reset(); // ✅ Reset the form after successful booking
+            form.reset();
+            navigate('/bookings') // ✅ Reset the form after successful booking
         } else {
             toast.error('Booking failed. Please try again.', {
                 position: "top-right",
@@ -81,7 +82,7 @@ const Moredetails = () => {
         document.getElementById('my_modal_4')?.close();
     }
 
-    navigate('/bookings')
+    
 };
 
 

@@ -2,10 +2,12 @@ import { useContext, useState } from "react";
 import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
 import { Link, useLocation, useNavigate } from "react-router";
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 
 const Login = () => {
     const { uselogin, google, handelForgetpass } = useContext(AuthContext);
     const [emailInput, setEmailInput] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -33,56 +35,55 @@ const Login = () => {
     };
 
     // ✅ Email/Password Login
-   const handellogin = (e) => {
-    e.preventDefault();
+    const handellogin = (e) => {
+        e.preventDefault();
 
-    const email = e.target.email.value;
-    const password = e.target.password.value;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
 
-    uselogin(email, password)
-        .then((userCredential) => {
-            const user = userCredential.user;
-            console.log(user);
+        uselogin(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                console.log(user);
 
-            toast.success('LogIn successfully', {
-                position: 'top-right',
-                autoClose: 5000,
-                theme: 'colored',
+                toast.success('LogIn successfully', {
+                    position: 'top-right',
+                    autoClose: 5000,
+                    theme: 'colored',
+                });
+
+                navigate(from);
+            })
+            .catch((error) => {
+                console.log(error.code, error.message);
+
+                if (error.code === 'auth/wrong-password') {
+                    toast.error('Wrong password. Please try again.', {
+                        position: 'top-right',
+                        autoClose: 5000,
+                        theme: 'colored',
+                    });
+                } else if (error.code === 'auth/user-not-found') {
+                    toast.error('User not found. Please sign up first.', {
+                        position: 'top-right',
+                        autoClose: 5000,
+                        theme: 'colored',
+                    });
+                } else if (error.code === 'auth/invalid-email') {
+                    toast.error('Invalid email format.', {
+                        position: 'top-right',
+                        autoClose: 5000,
+                        theme: 'colored',
+                    });
+                } else {
+                    toast.error('Login failed. Check credentials.', {
+                        position: 'top-right',
+                        autoClose: 5000,
+                        theme: 'colored',
+                    });
+                }
             });
-
-            navigate(from);
-        })
-        .catch((error) => {
-            console.log(error.code, error.message);
-
-            if (error.code === 'auth/wrong-password') {
-                toast.error('Wrong password. Please try again.', {
-                    position: 'top-right',
-                    autoClose: 5000,
-                    theme: 'colored',
-                });
-            } else if (error.code === 'auth/user-not-found') {
-                toast.error('User not found. Please sign up first.', {
-                    position: 'top-right',
-                    autoClose: 5000,
-                    theme: 'colored',
-                });
-            } else if (error.code === 'auth/invalid-email') {
-                toast.error('Invalid email format.', {
-                    position: 'top-right',
-                    autoClose: 5000,
-                    theme: 'colored',
-                });
-            } else {
-                toast.error('Login failed. Check credentials.', {
-                    position: 'top-right',
-                    autoClose: 5000,
-                    theme: 'colored',
-                });
-            }
-        });
-};
-
+    };
 
     // ✅ Forgot Password
     const handleForgotPassword = () => {
@@ -130,12 +131,20 @@ const Login = () => {
 
                 <div className="relative">
                     <input
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         name="password"
                         placeholder="Password"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-md text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-blue-400"
                         required
                     />
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute inset-y-0 right-3 flex items-center text-xl text-gray-500"
+                        tabIndex={-1}
+                    >
+                        {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                    </button>
                     <div className="mt-1 text-right">
                         <button
                             type="button"
@@ -178,9 +187,9 @@ const Login = () => {
             <p className="mt-6 text-sm text-center text-gray-600">
                 Don't have an account?{" "}
                 <Link to='/signup'>
-                <a className="font-semibold text-blue-600 hover:underline">
-                    Sign up
-                </a>
+                    <span className="font-semibold text-blue-600 hover:underline">
+                        Sign up
+                    </span>
                 </Link>
             </p>
         </div>
