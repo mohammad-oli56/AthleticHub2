@@ -53,7 +53,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/myevent',
-        element: <Myevent></Myevent>
+        element:<Private><Myevent></Myevent></Private> 
       },
       {
         path: '/bookings',

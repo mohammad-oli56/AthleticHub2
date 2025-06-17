@@ -27,6 +27,7 @@ const CreatEven = () => {
                         theme: 'light',
                     });
                 }
+                 form.reset();
             })
             .catch(function (error) {
                 console.error("Error adding event:", error);

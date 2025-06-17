@@ -1,12 +1,12 @@
 import React from 'react';
 import { MdDeleteForever, MdEditSquare } from 'react-icons/md';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-import { Link } from 'react-router';  // ✅ Use 'react-router-dom' not 'react-router'
+import { Link } from 'react-router';  
 import { Tooltip } from 'react-tooltip';
 import Swal from 'sweetalert2';
 
 const Myeventcard = ({ even, onDelete }) => {
-    const { eventImageUrl, eventName, _id, description } = even;
+    const {  description, eventType, eventName, eventImageUrl, eventDate, creatorEmail, location, _id  } = even;
 
     const handledelete = () => {
         Swal.fire({
@@ -51,9 +51,13 @@ const Myeventcard = ({ even, onDelete }) => {
             <div className='ml-5'>
                 <div className=" p-2 text-blue-600 ">
                     <h2 className="card-title text-2xl font-bold">EventName: {eventName}</h2>
+                    <p>eventType: {eventType}</p>
+                    <p>eventDate: {eventDate}</p>
+                    <p>location: {location}</p>
+                    <p>creatorEmail: {creatorEmail}</p>
                     <p className="text-sm mt-2 italic text-blue-600">Description: {description}</p>
                 </div>
-                <div className="mt-4 flex  items-center gap-1.5">
+                <div className="m-3 flex  items-center gap-1.5">
                     <Link to={`/update/${_id}`}>
                         <button className="btn btn-success  tooltip" data-tip="Edit this item">
                             <MdEditSquare /> 

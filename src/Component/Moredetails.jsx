@@ -10,74 +10,77 @@ const Moredetails = () => {
     const { description, eventType, eventName, eventImageUrl, eventDate, creatorEmail, location, _id } = eventdata;
     const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        const form = e.target;
-        const formData = new FormData(form);
-        const bookingData = Object.fromEntries(formData.entries());
+    const form = e.target;
+    const formData = new FormData(form);
+    const bookingData = Object.fromEntries(formData.entries());
 
-        const payload = {
-            ...bookingData,
-            email: userprofile.email,
-            eventId: eventdata._id,
-        };
-
-        try {
-            const res = await fetch('http://localhost:8000/book-event', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(payload),
-            });
-
-            if (res.status === 409) {
-                toast.warn('🦄 Wow so easy!', {
-                    position: "top-right",
-                    autoClose: 5000,
-                    hideProgressBar: false,
-                    closeOnClick: false,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    theme: "colored",
-                    // transition: Bounce,
-                });
-            } else if (res.ok) {
-                toast.success('🦄 Wow so easy!', {
-                    position: "top-right",
-                    autoClose: 5000,
-                    hideProgressBar: false,
-                    closeOnClick: false,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    theme: "colored",
-                    // transition: Bounce,
-                });
-            } else {
-                toast.error('🦄 Wow so easy!', {
-                    position: "top-right",
-                    autoClose: 5000,
-                    hideProgressBar: false,
-                    closeOnClick: false,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    theme: "colored",
-                    // transition: Bounce,
-                });
-            }
-
-            // ✅ Always close the modal after booking attempt
-            document.getElementById('my_modal_4').close();
-        } catch (err) {
-            console.error("Booking error:", err);
-            alert("Something went wrong.");
-            document.getElementById('my_modal_4').close();
-        }
+    const payload = {
+        ...bookingData,
+        email: userprofile.email,
+        eventId: eventdata._id,
     };
+
+    try {
+        const res = await fetch('http://localhost:8000/book-event', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (res.status === 409) {
+            toast.warn('You have already booked this event!', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                theme: "colored",
+            });
+        } else if (res.ok) {
+            toast.success('Booking successful!', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                theme: "colored",
+            });
+            form.reset(); // ✅ Reset the form after successful booking
+        } else {
+            toast.error('Booking failed. Please try again.', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                theme: "colored",
+            });
+        }
+
+        document.getElementById('my_modal_4')?.close(); // ✅ Safe modal close
+    } catch (err) {
+        console.error("Booking error:", err);
+        toast.error("Something went wrong. Please try again.", {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+        });
+        document.getElementById('my_modal_4')?.close();
+    }
+};
+
 
     return (
         <div className="min-h-screen flex items-center justify-center px-4">
