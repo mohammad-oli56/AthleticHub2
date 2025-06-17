@@ -119,10 +119,12 @@ const Update = () => {
                             defaultValue={creatorEmail}
                             type="email"
                             name="creatorEmail"
-                            className="w-full border border-black rounded-md p-2 text-black placeholder-black"
+                            className="w-full border border-black rounded-md p-2 text-black bg-gray-100 cursor-not-allowed"
                             placeholder="Enter your email"
+                            disabled
                         />
                     </div>
+
 
                     {/* Creator Name */}
                     <div className="w-full">
@@ -167,7 +169,7 @@ const Update = () => {
                     type="submit"
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-md transition duration-300"
                 >
-                   Update
+                    Update
                 </button>
             </form>
         </div>

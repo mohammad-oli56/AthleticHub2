@@ -4,8 +4,12 @@ import Myeventcard from './Myeventcard';
 import { Helmet } from 'react-helmet';
 
 const Myevent = () => {
-    const { userprofile } = useContext(AuthContext);
+    const { userprofile,setMyevents } = useContext(AuthContext);
     const [myevent, setMyevent] = useState([]);
+
+    useEffect(() => {
+            setMyevents(myevent.length);
+        }, [myevent]);
 
     useEffect(() => {
         if (userprofile?.email) {

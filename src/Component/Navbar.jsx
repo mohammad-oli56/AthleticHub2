@@ -3,7 +3,8 @@ import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 
 const Navbar = () => {
-    const { userprofile ,handelLogout} = useContext(AuthContext)
+    const { userprofile ,handelLogout,books,myevents} = useContext(AuthContext)
+    console.log(books.length)
     // console.log(userprofile)
 
     return (
@@ -76,6 +77,8 @@ const Navbar = () => {
                                 <ul className="menu menu-sm absolute right-0 bg-base-100 text-green-700 rounded-box z-10 mt-3 w-72 p-2 shadow opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all duration-200">
                                     <li><span><strong>Email:  </strong> {userprofile?.email}</span></li>
                                     <li><span><strong>Name:</strong> {userprofile?.displayName || 'No Name'}</span></li>
+                                    <li><span><strong>Bookings:  </strong> {books}</span></li>
+                                    <li><span><strong>My-events:  </strong> {myevents}</span></li>
                                 </ul>
                             </div>
 

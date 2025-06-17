@@ -8,6 +8,8 @@ const provider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
     const [userprofile, setUserprofile] = useState(null);
     const [loding, setLoding] = useState(true);
+    const [books, setBooks] = useState([]);
+     const [myevents, setMyevents] = useState([]);
 
     const signup = (email, password) => createUserWithEmailAndPassword(auth, email, password);
     const google = () => signInWithPopup(auth, provider);
@@ -43,7 +45,11 @@ const AuthProvider = ({ children }) => {
         handelLogout,
         google,
         uselogin,
-        handelForgetpass
+        handelForgetpass,
+        setBooks,
+        books,
+        setMyevents,
+        myevents
     };
 
     return (
