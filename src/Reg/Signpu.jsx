@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Signup = () => {
     const { signup, google } = useContext(AuthContext); // Assuming this is a function to handle signups
@@ -127,12 +127,11 @@ const Signup = () => {
 
             <p className="mt-6 text-sm text-center text-gray-600">
                 Already have an account?{" "}
-                <a
-                    href="/login"
-                    className="font-semibold text-blue-600 hover:underline"
-                >
+               <Link to='/login'>
+                <a className="font-semibold text-blue-600 hover:underline" >
                     Log in
                 </a>
+               </Link>
             </p>
         </div>
     );

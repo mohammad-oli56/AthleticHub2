@@ -31,9 +31,11 @@ const Allevent = () => {
             return;
         }
 
-        const searchevent = data.filter(even =>
-            even.eventName.toLowerCase().includes(text.toLowerCase())
-        );
+       const searchevent = data.filter(even => 
+  even.eventType.toLowerCase().includes(text.toLowerCase()) ||
+  even.eventName.toLowerCase().includes(text.toLowerCase())
+);
+
 
         setFilteredData(searchevent);
     };
@@ -85,7 +87,7 @@ const Allevent = () => {
                             value={searchtext}
                             onChange={e => setSearchtext(e.target.value)}
                             type="search"
-                            placeholder="Search"
+                            placeholder="Search.(Swimming, Sprinting, Long Jump, High Jump) or EventName"
                             className="flex-grow bg-transparent outline-none text-gray-700 placeholder-gray-500"
                         />
                         <input
@@ -136,7 +138,7 @@ const Allevent = () => {
                     <table className="table text-sm w-full">
                         <thead>
                             <tr className='text-black bg-gray-100'>
-                                <th>Event</th>
+                                <th>EventName</th>
                                 <th>Date</th>
                                 <th className='text-center'>Details</th>
                             </tr>

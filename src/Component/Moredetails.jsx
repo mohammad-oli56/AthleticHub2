@@ -11,6 +11,7 @@ const Moredetails = () => {
     const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
 
     const form = e.target;
@@ -79,6 +80,8 @@ const Moredetails = () => {
         });
         document.getElementById('my_modal_4')?.close();
     }
+
+    navigate('/bookings')
 };
 
 
