@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import Promotions from '../Component/Promotions';
 import animation from '../assets/Hand Loding.json';
 import Lottie from 'lottie-react';
+import Offers from '../Component/Offers';
 
 const Home = () => {
     const data = useLoaderData()

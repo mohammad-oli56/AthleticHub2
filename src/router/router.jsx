@@ -62,7 +62,7 @@ const router = createBrowserRouter([
       {
         path: '/details/:id',
         loader: ({ params }) => fetch(`https://assingment-11.vercel.app/details/${params.id}`),
-        element:  <Moredetails></Moredetails>
+        element:  <Private><Moredetails></Moredetails></Private>
       },
       {
         path:"/about",

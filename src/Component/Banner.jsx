@@ -5,8 +5,8 @@ import { Link } from 'react-router'; // 🔁 FIXED this import
 
 const Banner = () => {
     return (
-        <section className="bg-gray-100 dark:text-gray-800 rounded-b-2xl">
-            <div className="flex flex-col lg:flex-row items-center justify-between px-6 sm:px-10">
+        <section className="bg-gray-100 dark:text-gray-800 rounded-b-2xl w-full">
+            <div className="flex flex-col lg:flex-row items-center justify-between  sm:px-10">
                 
                 {/* Text Section */}
                 <div className="w-full lg:w-1/2 ml-10 text-center lg:text-left">

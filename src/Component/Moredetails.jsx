@@ -9,7 +9,7 @@ const Moredetails = () => {
     const eventdata = useLoaderData(); // Get event data
     const { description, eventType, eventName, eventImageUrl, eventDate, creatorEmail, location, _id } = eventdata;
     const navigate = useNavigate(); // For navigation after booking
-
+console.log(eventDate)
     // Handle booking submission
     const handleSubmit = async (e) => {
         e.preventDefault();

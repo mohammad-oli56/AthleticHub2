@@ -9,6 +9,7 @@ const Myevent = () => {
 
     useEffect(() => {
             setMyevents(myevent.length);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [myevent]);
 
     useEffect(() => {
