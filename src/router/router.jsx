@@ -12,6 +12,12 @@ import Bookings from "../Component/Bookings";
 import Moredetails from "../Component/Moredetails";
 import Private from "../Private/Private";
 import Error from "../pages/Error";
+import AboutUs from "../Component/AboutUs";
+import Contact from "../Component/Contact";
+import Support from "../Component/Support";
+import DashboardLayout from "../Rootlayout/DashboardLayout";
+import SideHome from "../Side/SideHome";
+import Blog from "../Component/Blog";
 
 const router = createBrowserRouter([
   {
@@ -48,24 +54,66 @@ const router = createBrowserRouter([
       },
       {
         path: '/allevent',
-        element: <Private> <Allevent></Allevent></Private>,
+        element: <Allevent></Allevent>,
         loader: () => fetch('https://assingment-11.vercel.app/alleven')
       },
-      {
-        path: '/myevent',
-        element:<Private><Myevent></Myevent></Private> 
-      },
-      {
-        path: '/bookings',
-        element:<Private> <Bookings></Bookings></Private>
-      },
+      
+     
       {
         path: '/details/:id',
         loader: ({ params }) => fetch(`https://assingment-11.vercel.app/details/${params.id}`),
-        element:  <Private><Moredetails></Moredetails></Private>
+        element:  <Moredetails></Moredetails>
+      },
+      {
+        path:"/about",
+        element:<AboutUs></AboutUs>
+      },
+      {
+        path: "/contact",
+        element:<Contact></Contact>
+      },
+      {
+        path:"/blog",
+        element:<Blog></Blog>
+        // element:<Support></Support>
+      }
+    ],
+    
+  },
+  {
+    path:'/dashbord',
+    element:<Private><DashboardLayout></DashboardLayout></Private>,
+    errorElement:<Error></Error>,
+    children:[
+      {
+        path:'/dashbord',
+        index:true,
+        element:<SideHome></SideHome>,
+         loader: () => fetch('https://assingment-11.vercel.app/alleven')
+      },
+      {
+        path:'/dashbord/createven',
+         element: <Private><CreateEvent></CreateEvent></Private>
+      },
+      {
+        path: '/dashbord/myevent',
+        element:<Myevent></Myevent> 
+      },
+       {
+        path: '/dashbord/bookings',
+        element: <Bookings></Bookings>
+      },
+      {
+        path:'/dashbord/uppor',
+        element:<Support></Support>
+      },
+      {
+        path:'/dashbord/profile',
+         element:<SideHome></SideHome>,
+         loader: () => fetch('https://assingment-11.vercel.app/alleven')
       }
     ]
-  },
+  }
 ]);
 
 export default router;

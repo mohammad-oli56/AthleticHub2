@@ -4,7 +4,7 @@ import { Tooltip } from 'react-tooltip';
 
 const HomeCard = ({ dat }) => {
     const { eventImageUrl, eventName,location , _id,eventDate } = dat;
-    console.log(dat)
+    console.log(dat) 
     return (
         <div className="card bg-white rounded-xl shadow-sm overflow-hidden transform transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg group">
             <figure className="overflow-hidden">

@@ -23,12 +23,12 @@ const Testimonials = () => {
     ];
 
     return (
-        <section className="bg-gray-100 py-12 rounded-2xl">
-            <div className="max-w-6xl mx-auto px-4 text-center">
+        <section className=" py-12 rounded-2xl">
+            <div className=" mx-auto  text-center">
                 <h2 className="text-3xl font-bold text-gray-800 mb-6">What Our Users Say</h2>
                 <div className="grid gap-8 md:grid-cols-3">
                     {reviews.map((review, index) => (
-                        <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                        <div key={index} className="bg-white p-6 w-fit rounded-xl shadow-md hover:shadow-lg transition">
                             <img
                                 className="w-16 h-16 rounded-full mx-auto mb-4"
                                 src={review.image}

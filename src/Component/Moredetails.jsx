@@ -5,36 +5,72 @@ import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 
 const Moredetails = () => {
-    const { userprofile } = useContext(AuthContext);
-    const eventdata = useLoaderData();
+    const { userprofile } = useContext(AuthContext); // Get the userprofile from AuthContext
+    const eventdata = useLoaderData(); // Get event data
     const { description, eventType, eventName, eventImageUrl, eventDate, creatorEmail, location, _id } = eventdata;
-    const navigate = useNavigate();
+    const navigate = useNavigate(); // For navigation after booking
 
-  const handleSubmit = async (e) => {
+    // Handle booking submission
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        
+        const form = e.target;
+        const formData = new FormData(form);
+        const bookingData = Object.fromEntries(formData.entries());
 
-    e.preventDefault();
+        const payload = {
+            ...bookingData,
+            email: userprofile.email,
+            eventId: eventdata._id,
+        };
 
-    const form = e.target;
-    const formData = new FormData(form);
-    const bookingData = Object.fromEntries(formData.entries());
+        try {
+            const res = await fetch('https://assingment-11.vercel.app/book-event', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+            });
 
-    const payload = {
-        ...bookingData,
-        email: userprofile.email,
-        eventId: eventdata._id,
-    };
+            if (res.status === 409) {
+                toast.warn('You have already booked this event!', {
+                    position: "top-right",
+                    autoClose: 5000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    theme: "colored",
+                });
+            } else if (res.ok) {
+                toast.success('Booking successful!', {
+                    position: "top-right",
+                    autoClose: 5000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    theme: "colored",
+                });
+                form.reset();
+                navigate('/dashbord/bookings'); // Redirect to the bookings page
+            } else {
+                toast.error('Booking failed. Please try again.', {
+                    position: "top-right",
+                    autoClose: 5000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    theme: "colored",
+                });
+            }
 
-    try {
-        const res = await fetch('https://assingment-11.vercel.app/book-event', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload),
-        });
-
-        if (res.status === 409) {
-            toast.warn('You have already booked this event!', {
+            document.getElementById('my_modal_4')?.close(); // Close the modal safely
+        } catch (err) {
+            console.error("Booking error:", err);
+            toast.error("Something went wrong. Please try again.", {
                 position: "top-right",
                 autoClose: 5000,
                 hideProgressBar: false,
@@ -43,48 +79,9 @@ const Moredetails = () => {
                 draggable: true,
                 theme: "colored",
             });
-        } else if (res.ok) {
-            toast.success('Booking successful!', {
-                position: "top-right",
-                autoClose: 5000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                theme: "colored",
-            });
-            form.reset();
-            navigate('/bookings') // ✅ Reset the form after successful booking
-        } else {
-            toast.error('Booking failed. Please try again.', {
-                position: "top-right",
-                autoClose: 5000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                theme: "colored",
-            });
+            document.getElementById('my_modal_4')?.close();
         }
-
-        document.getElementById('my_modal_4')?.close(); // ✅ Safe modal close
-    } catch (err) {
-        console.error("Booking error:", err);
-        toast.error("Something went wrong. Please try again.", {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-        });
-        document.getElementById('my_modal_4')?.close();
-    }
-
-    
-};
-
+    };
 
     return (
         <div className="min-h-screen flex items-center justify-center px-4">
@@ -112,11 +109,24 @@ const Moredetails = () => {
                             <MdArrowBack /> Back
                         </button>
 
-                        <button className="btn" onClick={() => document.getElementById('my_modal_4').showModal()}>
-                            Book Event
-                        </button>
+                        {/* Conditional rendering of the Book Event button */}
+                        {userprofile?.email ? (
+                            <button
+                                className="btn bg-green-600 text-white hover:bg-green-700"
+                                onClick={() => document.getElementById('my_modal_4').showModal()}
+                            >
+                                Book Event
+                            </button>
+                        ) : (
+                            <button
+                                className="btn bg-blue-600 text-white hover:bg-blue-700"
+                                onClick={() => navigate('/login')}
+                            >
+                                Login to Book Event
+                            </button>
+                        )}
 
-                        {/* Modal */}
+                        {/* Modal for Booking */}
                         <dialog id="my_modal_4" className="modal">
                             <div className="modal-box bg-white w-11/12 max-w-5xl">
                                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -161,20 +171,22 @@ const Moredetails = () => {
                                         />
                                     </div>
 
-                                    <p className='text-red-700'><small>Check all data carefully before booking.</small></p>
+                                    <p className="text-red-700">
+                                        <small>Check all data carefully before booking.</small>
+                                    </p>
                                     <div className="modal-action">
-                                        <button type="submit" className="btn w-full bg-green-600 text-white hover:bg-green-700">
+                                        <button
+                                            type="submit"
+                                            className="btn w-full bg-green-600 text-white hover:bg-green-700"
+                                        >
                                             Submit Booking
                                         </button>
                                     </div>
-                                     <Link to='/allevent'>
-                                <button className='btn w-full'>Back</button>
-                            </Link>
+                                    <Link to="/allevent">
+                                        <button className="btn w-full">Back</button>
+                                    </Link>
                                 </form>
-                               
                             </div>
-
-                            
                         </dialog>
                     </div>
                 </div>

@@ -10,6 +10,9 @@ import Sponsors from '../Component/Sponsors';
 import Marquee from "react-fast-marquee";
 import { Helmet } from 'react-helmet';
 import { useEffect, useState } from 'react';
+import Promotions from '../Component/Promotions';
+import animation from '../assets/Hand Loding.json';
+import Lottie from 'lottie-react';
 
 const Home = () => {
     const data = useLoaderData()
@@ -24,12 +27,12 @@ const Home = () => {
     }, []);
 
     if (loading) {
-        return (
-            <div className="flex justify-center items-center h-screen">
-                <span className="loading loading-bars loading-xl"></span>
-            </div>
-        );
-    }
+  return (
+    <div className="flex items-center justify-center h-screen bg-white">
+      <Lottie animationData={animation} style={{ width: 300, height: 300 }} />
+    </div>
+  );
+}
 
     return (
         <>
@@ -102,6 +105,10 @@ const Home = () => {
                 {/* <Customers></Customers> */}
 
                 <Testimonials></Testimonials>
+
+                <Promotions/>
+
+                {/* <Offers></Offers> */}
 
                 <PopularSports></PopularSports>
 

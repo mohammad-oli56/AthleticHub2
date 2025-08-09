@@ -80,7 +80,7 @@ const Bookings = () => {
             <Helmet>
                 <title>AthleticHub-Bookings</title>
             </Helmet>
-            <div className="p-4">
+            <div className="">
                 <h2 className="text-2xl font-semibold mb-4">Your Bookings: {book.length}</h2>
                 {book.length === 0 ? (
                     <p>No bookings found.</p>
@@ -88,7 +88,7 @@ const Bookings = () => {
                 ) : (
                     <ul className="space-y-3">
                         {book.map((item) => (
-                            <li key={item._id} className='flex justify-between border p-4 rounded bg-gray-100 text-black'>
+                            <li key={item._id} className='flex justify-between border p-4 rounded border-gray-200 bg-white text-black'>
                                 <div>
                                     <p><strong>Event:</strong> {item.eventName}</p>
                                     <p><strong>Date:</strong> {item.eventDate}</p>

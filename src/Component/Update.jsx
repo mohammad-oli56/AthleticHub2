@@ -47,7 +47,7 @@ const Update = () => {
                         // transition: Bounce,
                     });
                 }
-                navigate('/myevent')
+                navigate('/dashbord/myevent')
             })
     }
     return (
