@@ -7,7 +7,7 @@ const Rootlayout = () => {
     return (
         <div >
             <Navbar></Navbar>
-            <div className="min-h-[calc(100vh-116px)] max-w-screen bg-gray-50  mx-auto px-8 md:px-12 lg:px-16">
+            <div className="min-h-[calc(100vh-116px)] max-w-screen bg-gray-50  mx-auto ">
                 <Outlet />
             </div>
             <Footer></Footer>

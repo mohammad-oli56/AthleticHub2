@@ -32,8 +32,8 @@ const Promotions = () => {
             </section>
 
             {/* Products Grid Section */}
-            <section className="py-10 bg-white">
-                <div className="container mx-auto text-center">
+            <section className="py-3 bg-white">
+                <div className="container w-full mx-auto text-center">
                     <h2 className="text-3xl font-bold text-blue-500 mb-6">Our Featured Products</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                         {products.map((product) => (

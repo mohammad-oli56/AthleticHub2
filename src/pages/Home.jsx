@@ -14,6 +14,7 @@ import Promotions from '../Component/Promotions';
 import animation from '../assets/Hand Loding.json';
 import Lottie from 'lottie-react';
 import Offers from '../Component/Offers';
+import Frq from '../Component/Frq';
 
 const Home = () => {
     const data = useLoaderData()
@@ -41,7 +42,7 @@ const Home = () => {
                 <title>AthleticHub-Home</title>
 
             </Helmet>
-            <div className='space-y-6'>
+            <div className='space-y-6 '>
                 <Banner ></Banner>
 
                 <div className='bg-white p-5 rounded-2xl'>
@@ -81,9 +82,9 @@ const Home = () => {
 
                     <h1 className='font-bold text-5xl text-black mb-5'>Latest Events</h1>
 
-                    <div className='grid grid-cols-1 gap-5 lg:grid-cols-3'>
+                    <div className='grid grid-cols-1 md:grid-cols-3 gap-5 lg:grid-cols-4'>
                         {
-                            data.slice(0, 6).map(dat => <HomeCard key={dat._id} dat={dat}></HomeCard>)
+                            data.slice(0, 8).map(dat => <HomeCard key={dat._id} dat={dat}></HomeCard>)
                         }
                     </div>
 
@@ -105,7 +106,9 @@ const Home = () => {
 
                 {/* <Customers></Customers> */}
 
-                <Testimonials></Testimonials>
+                <div className='px-7'>
+                    <Testimonials ></Testimonials>
+                </div>
 
                 <Promotions/>
 
@@ -114,6 +117,7 @@ const Home = () => {
                 <PopularSports></PopularSports>
 
                 <Sponsors></Sponsors>
+                <Frq></Frq>
 
                 {/* <Question></Question> */}
 

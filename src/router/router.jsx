@@ -18,6 +18,8 @@ import Support from "../Component/Support";
 import DashboardLayout from "../Rootlayout/DashboardLayout";
 import SideHome from "../Side/SideHome";
 import Blog from "../Component/Blog";
+import Privacy from "../Component/Privacy";
+import Terms_fo_Service from "../Component/Terms_fo_Service";
 
 const router = createBrowserRouter([
   {
@@ -56,6 +58,15 @@ const router = createBrowserRouter([
         path: '/allevent',
         element: <Allevent></Allevent>,
         loader: () => fetch('https://assingment-11.vercel.app/alleven')
+      },
+      {
+        path:'/privacy',
+       element: <Privacy></Privacy>
+
+      },
+      {
+        path:'/terms',
+        element:<Terms_fo_Service></Terms_fo_Service>
       },
       
      
